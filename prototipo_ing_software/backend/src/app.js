@@ -8,7 +8,7 @@ import requestsRoutes from "./routes/requestsRoutes.js";
 export default function createApp({
   store,
   secret,
-  frontendOrigin = "http://localhost:5173",
+frontendOrigin = process.env.FRONTEND_ORIGIN ?? "http://localhost:5173",
 }) {
   if (!secret || secret.length < 32) {
     throw new Error("SESSION_SECRET debe tener al menos 32 caracteres.");
