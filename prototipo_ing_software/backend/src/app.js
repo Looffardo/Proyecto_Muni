@@ -16,6 +16,9 @@ frontendOrigin = process.env.FRONTEND_ORIGIN ?? "http://localhost:5173",
 
   const app = express();
 
+  if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+  }
   app.disable("x-powered-by");
   app.use(express.json({ limit: "16kb" }));
 
